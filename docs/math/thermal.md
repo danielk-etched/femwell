@@ -55,6 +55,24 @@ $$
 
 which is used for the calculation of the steady state.
 
+## Axisymmetric steady state
+
+For a structure that is rotationally symmetric about an axis, such as a ring resonator,
+the problem reduces to its cross-section.
+As for bent waveguides, $x$ is measured from the radius $R$, i.e. $r = R + x$.
+In cylindrical coordinates the volume element is $r\,\mathrm{d}\varphi\,\mathrm{d}A$,
+so the weak form becomes
+
+$$
+    \int_A k\nabla T\nabla v_T\left(1+\frac{x}{R}\right)\mathrm{d}A
+    = \int_A Qv_T\left(1+\frac{x}{R}\right)\mathrm{d}A
+$$
+
+where both sides have been divided by $2\pi R$.
+Heat flows are therefore per unit arc length at $x = 0$,
+and the total power of the ring is $2\pi R$ times the per-length value.
+For $R\rightarrow\infty$ the Cartesian form is recovered.
+
 ## Transient state
 
 For the description transient state,
