@@ -26,6 +26,7 @@ def solve_thermal(
     current_densities,
     fixed_boundaries,
     order=1,
+    radius=np.inf,
 ):
     """Thermal simulation.
 
@@ -36,6 +37,9 @@ def solve_thermal(
         current_densities: current densities flowing through the layer in A.
         fixed_boundaries: fixed boundaries.
         order: order of the basis.
+        radius: radius at x = 0 for an axisymmetric simulation about the axis x = -radius,
+            as in compute_modes. Heat flows are then per unit arc length at x = 0, so the
+            total power is 2π·radius times that. Defaults to np.inf (Cartesian).
 
     Returns:
         basis, temperature profile
@@ -53,13 +57,13 @@ def solve_thermal(
 
     @BilinearForm
     def conduction(u, v, w):
-        return dot(w["thermal_conductivity"] * u.grad, v.grad)
+        return dot(w["thermal_conductivity"] * u.grad, v.grad) * (1 + w.x[0] / radius)
 
     basis = basis0.with_element(element)
 
     @LinearForm
-    def unit_load(v, _):
-        return v
+    def unit_load(v, w):
+        return v * (1 + w.x[0] / radius)
 
     joule_heating_rhs = basis.zeros()
     for (
